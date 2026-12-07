@@ -99,7 +99,8 @@ def run_veo_api(campaign_dir: str, api_key: str, model_name: str = "veo-2.0-gene
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--campaign-dir", default=r"f:\Ai Agent Setup\SubAgent\Subagent\campaigns\2026-10-21\quat-cam-tay-imi-5000mah")
+    default_camp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "campaigns", "2026-10-21", "quat-cam-tay-imi-5000mah")
+    parser.add_argument("--campaign-dir", default=default_camp)
     parser.add_argument("--api-key", default=os.environ.get("GEMINI_API_KEY", ""))
     args = parser.parse_args()
 

@@ -1,10 +1,9 @@
 # Bản Chụp Trạng Thái Tự Động (Lightweight State Snapshot)
 
-- **Cập nhật lần cuối:** `2026-12-07 16:48:40`
+- **Cập nhật lần cuối:** `2026-12-07 17:18:57`
 - **Máy thực hiện:** `Admin-PC` (`F:\Ai Agent Setup\SubAgent\Subagent`)
 
 ## 1. Các Thư Mục Chiến Dịch Hiện Có (`Subagent/campaigns`)
-- `2026-10-26`
 - `2026-10-27`
 - `2026-10-28`
 - `2026-10-30`

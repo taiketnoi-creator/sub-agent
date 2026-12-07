@@ -6,7 +6,7 @@ param(
 
 $subagentDir = Split-Path -Parent $PSScriptRoot
 $pyScript = Join-Path $subagentDir "tools\mama_daily_group_and_eod.py"
-$pyExe = "C:\Users\guicci\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe"
+$pyExe = Join-Path $env:USERPROFILE "AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe"
 if (-not (Test-Path $pyExe)) {
     $pyExe = "python"
 }

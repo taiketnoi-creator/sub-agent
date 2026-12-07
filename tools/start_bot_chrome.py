@@ -273,6 +273,8 @@ def ensure_bot_chrome_online(timeout_sec: float = 12.0, headless: bool = True) -
         "--mute-audio",
         "--no-first-run",
         "--no-default-browser-check",
+        "--disable-component-update",
+        "--disable-features=OptimizationGuideModelDownloading,OptimizationHintsFetching,MediaRouter",
         "--disable-blink-features=AutomationControlled",
         "--disable-background-timer-throttling",
         "--disable-backgrounding-occluded-windows",

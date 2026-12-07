@@ -18,7 +18,7 @@ from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT_DIR = Path(r"d:\Phiên bản Ai agent\Subagent")
+ROOT_DIR = Path(__file__).resolve().parent.parent
 CAMPAIGN_DIR = ROOT_DIR / "campaigns" / "2026-10-26" / "ai-players-weekly-vault"
 MANIFEST_19_PATH = CAMPAIGN_DIR / "weekly_19_new_reels_manifest.json"
 MASTER_MANIFEST_PATH = CAMPAIGN_DIR / "master_vault_manifest.json"

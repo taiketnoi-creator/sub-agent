@@ -31,9 +31,9 @@ for _s in (sys.stdout, sys.stderr):
             pass
 
 ROOT = Path(__file__).resolve().parents[1]
-_CANDIDATE_SKILL = ROOT / ".agents" / "skills" / "editonny"
-_LEGACY_TEMPLATE_SKILL = ROOT / "templates" / "editonny" / "skills" / "editonny"
-SKILL_DIR = _CANDIDATE_SKILL if _CANDIDATE_SKILL.exists() else _LEGACY_TEMPLATE_SKILL
+_FULL_TEMPLATE_SKILL = ROOT / "templates" / "editonny" / "skills" / "editonny"
+_PLUGIN_SKILL = ROOT / ".agents" / "skills" / "editonny"
+SKILL_DIR = _FULL_TEMPLATE_SKILL if (_FULL_TEMPLATE_SKILL / "VERSION").exists() else _PLUGIN_SKILL
 ENGINE_DIR = SKILL_DIR / "engine"
 VISUALS_DIR = SKILL_DIR / "visuals"
 _VENV_CAND = ENGINE_DIR / ".venv" / "Scripts" / "python.exe"

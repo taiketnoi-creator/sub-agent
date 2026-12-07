@@ -237,7 +237,7 @@
         "rule_id": "RULE-EDIT3-01",
         "name": "Editonny Local Engine & 145 Motion Scenes Pipeline",
         "memory_ref": "MEM-20261104-edit3-editonny-video-rhythm-specialist",
-        "description": "Sử dụng bộ công cụ editonny tại .agents/skills/editonny (Faster-Whisper, waveform_cut.py, tighten_cut.py, track_faces.py, captions.py, 145 cảnh HTML/GSAP/Three.js, 79 video gốc và hyperframes@0.8.179) để cắt nhịp giọng nói, đóng phụ đề từng từ, bám mặt 9:16 và chèn đồ họa chuyển động; bắt buộc kiểm định qua verify.py và quality_gate.py."
+        "description": "Sử dụng bộ công cụ editonny tại templates/editonny/skills/editonny (Faster-Whisper, waveform_cut.py, tighten_cut.py, track_faces.py, captions.py, 145 cảnh HTML/GSAP/Three.js, 79 video gốc và hyperframes@0.8.179) để cắt nhịp giọng nói, đóng phụ đề từng từ, bám mặt 9:16 và chèn đồ họa chuyển động; bắt buộc kiểm định qua verify.py và quality_gate.py."
       },
       {
         "rule_id": "RULE-EDIT3-02",
