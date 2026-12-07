@@ -38,7 +38,7 @@ SALES_IDS = ["1442323328956326", "1421270697727753", "1407231352464711"]
 DEFAULT_PINNED_COMMENTS = {
     "1022527194267367": (
         "📌 KHO TÀI LIỆU & CỘNG ĐỒNG AI PLAYERS CHÍNH THỨC:\n"
-        "👉 Tham gia ngay Nhóm Zalo Cộng Đồng Bảo Mật để tải trọn bộ KHO VŨ KHÍ 6 SUBAGENT (.MD) & Sơ đồ Kiến trúc Miễn phí: "
+        "👉 Tham gia ngay Nhóm Zalo Cộng Đồng Bảo Mật để tải trọn bộ KHO VŨ KHÍ 11 SUBAGENT (.MD) & Sơ đồ Kiến trúc Miễn phí: "
         "https://zalo.me/g/fzxvbf259 (Hoặc bình luận 'SETUP' để đăng ký Tư vấn & Thiết kế Đội ngũ Subagent Cá nhân / Doanh nghiệp may đo 1:1!) 🚀"
     ),
     "1442323328956326": (
@@ -260,8 +260,8 @@ def purge_duplicate_published_posts(pages: dict) -> list:
             deleted_log.append(
                 f"🛡️ [bo-nao-thu-2 Live Audit] Đã xóa video/bài vi phạm trên [{d.get('page')}]: id={d.get('id')} ({d.get('reason')})"
             )
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] audit_live_meta_pages failed: {e}", file=sys.stderr)
     for pid, p_obj in pages.items():
         if pid not in ([AI_ID] + SALES_IDS):
             continue
@@ -336,8 +336,8 @@ def ensure_all_live_posts_have_pinned_comment(pages: dict) -> list:
                         fixed_log.append(
                             f"📌 Đã tự động bổ sung Pinned Comment #1 cho bài mới lên sóng [{pname}]: {post_id} -> {r['id']}"
                         )
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[WARN] ensure_all_live_posts_have_pinned_comment({pname}): {e}", file=sys.stderr)
     return fixed_log
 
 
@@ -360,6 +360,10 @@ def main():
         default="boot-or-9am",
     )
     args = parser.parse_args()
+
+    if (SUBAGENT_DIR / "AUTOMATION_PAUSED.flag").exists():
+        print("⏸️ AUTOMATION_PAUSED.flag đang bật — bỏ qua toàn bộ ca tự động.")
+        return
 
     now_vn = dt.datetime.now(TZ_VN)
     today_str = now_vn.strftime("%Y-%m-%d")
@@ -397,8 +401,8 @@ def main():
     try:
         from activate_mui3_mui4_growth_engine import run_auto_reply_and_icebreaker
         pin_actions.extend(run_auto_reply_and_icebreaker(pages))
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[WARN] run_auto_reply_and_icebreaker failed: {e}", file=sys.stderr)
 
     # 2. Thực thi tác vụ theo từng mốc giờ
     sent_by_child = False

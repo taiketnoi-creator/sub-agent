@@ -468,6 +468,10 @@ def main():
     parser.add_argument("--quiet", action="store_true", help="Chỉ xuất JSON gọn")
     args = parser.parse_args()
 
+    if (Path(__file__).resolve().parent.parent / "AUTOMATION_PAUSED.flag").exists():
+        print('{"status": "PAUSED", "reason": "AUTOMATION_PAUSED.flag"}')
+        return
+
     if args.install_startup:
         install_windows_startup_and_vscode_hook()
 

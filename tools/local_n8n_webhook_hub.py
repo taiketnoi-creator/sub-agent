@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-SCRATCH_BASE = r"C:\Users\guicci\.gemini\antigravity\scratch\ai-aff-video-system"
+SCRATCH_BASE = os.path.join(os.path.expanduser("~"), ".gemini", "antigravity", "scratch", "ai-aff-video-system")
 DB_PATH = os.environ.get("AFF_DB_PATH", os.path.join(SCRATCH_BASE, "data", "aff_system.db"))
 QUEUE_DIR = os.path.join(SCRATCH_BASE, "output", "publish_queue")
 PORT = int(os.environ.get("N8N_PORT", "5678"))

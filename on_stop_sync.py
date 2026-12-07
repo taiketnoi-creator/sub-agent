@@ -19,11 +19,12 @@ SUBAGENT_RECENT_LOG_PATH = os.path.join(SUBAGENT_DIR, "RECENT-CONVERSATION.md")
 
 
 def extract_turns_from_transcript(transcript_path: str, max_turns: int = 8) -> tuple[str, list]:
-    """Return (last_timestamp, list of (role, ts, text)) for a main user conversation."""
+    """Return (last_timestamp, list of (role, ts, text)) for a main user conversation in the Subagent workspace."""
     if not transcript_path or not os.path.exists(transcript_path):
         return "", []
     turns = []
     has_direct_user_request = False
+    is_subagent_workspace = False
     last_ts = ""
     try:
         with open(transcript_path, "r", encoding="utf-8", errors="replace") as f:
@@ -37,6 +38,13 @@ def extract_turns_from_transcript(transcript_path: str, max_turns: int = 8) -> t
                     continue
                 stype = obj.get("type", "")
                 content = (obj.get("content") or "").strip()
+                if not is_subagent_workspace and (
+                    "Subagent" in content
+                    or "Agent-State-Sync" in content
+                    or "MAMA PERSISTENT MEMORY" in content
+                    or "bo-nao-thu-2" in content
+                ):
+                    is_subagent_workspace = True
                 created = obj.get("created_at", "")[:19].replace("T", " ")
                 if stype == "USER_INPUT" and content:
                     if "<USER_REQUEST>" in content:
@@ -54,7 +62,7 @@ def extract_turns_from_transcript(transcript_path: str, max_turns: int = 8) -> t
                         last_ts = created
     except Exception:
         return "", []
-    if not has_direct_user_request:
+    if not has_direct_user_request or not is_subagent_workspace:
         return "", []
     return last_ts, turns[-max_turns:]
 

@@ -92,6 +92,11 @@ def sync_git_before_reading(auto_pull: bool = True) -> str:
             except Exception:
                 pass
 
+    if (STATE_SYNC_DIR / ".git").exists():
+        git_dir = STATE_SYNC_DIR / ".git"
+        if (git_dir / "rebase-merge").exists() or (git_dir / "rebase-apply").exists():
+            return "⚠️ Git Sync đang kẹt `rebase` dở dang tại `Agent-State-Sync` — cần xử lý trước khi pull/push!"
+
     try:
         branch = subprocess.check_output(
             ["git", "-C", str(target), "rev-parse", "--abbrev-ref", "HEAD"],
@@ -118,10 +123,11 @@ def parse_goal_progress() -> dict:
     wh_path = SUBAGENT_DIR / "WORK-HISTORY.md"
     if not wh_path.exists():
         wh_path = STATE_SYNC_DIR / "WORK-HISTORY.md"
+    gemini_path = SUBAGENT_DIR / ".agents" / "GEMINI.md"
 
     goal_summary = (
         "Xây dựng Hệ thống Bán hàng Affiliate & Sản xuất Video AI Ngắn Tự động hóa "
-        "(Đội 10 Subagent Agent-Javis trên Gemini 4 + n8n + SQLite + Facebook Page MCP)"
+        "(Đội 12 Agent: Mama + 11 Subagent Agent-Javis trên Gemini 4 + n8n + SQLite + Facebook Page MCP)"
     )
     done_items = []
     open_items = []
@@ -140,6 +146,25 @@ def parse_goal_progress() -> dict:
             elif s.startswith("- [ ]") or s.startswith("- `[OPEN]`") or s.startswith("- **[OPEN]"):
                 clean = re.sub(r"^- (\[ \]|`\[OPEN\]`|\*\*\[OPEN\]\*\*)\s*", "", s)
                 open_items.append(clean)
+
+    # Ưu tiên danh sách nhiệm vụ live mới nhất trong .agents/GEMINI.md (Mục 5) nếu tồn tại
+    if gemini_path.exists():
+        g_text = gemini_path.read_text(encoding="utf-8", errors="ignore")
+        sec5_match = re.search(r"## 5\.\s*SỔ TAY NHIỆM VỤ.*", g_text, flags=re.DOTALL)
+        if sec5_match:
+            g_in_prog = []
+            g_open = []
+            for raw_ln in sec5_match.group(0).splitlines():
+                ln = raw_ln.strip()
+                m_ip = re.match(r"^\d+\.\s*(?:\*\*)?`\[IN_PROGRESS\]`(?:\*\*)?\s*(.+)$", ln)
+                m_op = re.match(r"^\d+\.\s*(?:\*\*)?`\[OPEN\]`(?:\*\*)?\s*(.+)$", ln)
+                if m_ip:
+                    g_in_prog.append(m_ip.group(1).strip())
+                elif m_op:
+                    g_open.append(m_op.group(1).strip())
+            if g_in_prog or g_open:
+                in_progress_items = g_in_prog
+                open_items = g_open
 
     total = len(done_items) + len(in_progress_items) + len(open_items)
     if total == 0:
@@ -339,6 +364,8 @@ def ensure_daily_auto_scheduler_booted() -> str:
     state_file = SUBAGENT_DIR / "campaigns" / "daily-reports" / today_str / "auto_scheduled_sales_state.json"
     engine_script = SUBAGENT_DIR / "tools" / "mama_auto_scheduler_engine.py"
 
+    if (SUBAGENT_DIR / "AUTOMATION_PAUSED.flag").exists():
+        return "⏸️ TẠM DỪNG (AUTOMATION_PAUSED.flag) — không tự kích hoạt Engine"
     if state_file.exists():
         return f"✅ ĐANG CHẠY NGẦM (`{today_str}` đã nạp lịch 4 Page + 7 mốc Task `09:00..21:30`, 3 ca Seeding `12:00/17:30/20:30`)"
 
@@ -364,6 +391,8 @@ def ensure_daily_auto_scheduler_booted() -> str:
 
 def ensure_ai_office_booted() -> str:
     import socket
+    if (SUBAGENT_DIR / "AUTOMATION_PAUSED.flag").exists():
+        return "⏸️ TẠM DỪNG (AUTOMATION_PAUSED.flag) — không tự bật AI Office"
     office_script = SUBAGENT_DIR / 'tools' / 'ensure_ai_office_running.py'
     state_file = SUBAGENT_DIR / 'tools' / 'ai-office' / 'data' / 'live_tunnel_state.json'
     port_open = False
@@ -443,7 +472,7 @@ def build_markdown_report(auto_pull: bool = True) -> str:
 
 1. **🎯 Tổng Quan Mục Tiêu Chung:**
    - {prog["goal"]}
-   - **Đội ngũ:** 10 Agent (`mama` + 9 Subagent chuyên biệt) đạt chuẩn **9.48 / 10**, vận hành theo cơ chế **Smart Model Tiering** (`inherit` Gemini 4 cho Sáng tạo / `flash` cho Hậu cần).
+   - **Đội ngũ:** 12 Agent (`mama` + 11 Subagent chuyên biệt) đạt chuẩn **9.48 / 10**, vận hành theo cơ chế **Smart Model Tiering** (`inherit` Gemini 4 cho Sáng tạo / `flash` cho Hậu cần).
 
 2. **📊 Tiến Độ Hoàn Thành Mục Tiêu & Nhiệm Vụ Đang Dang Dở (`ĐỒNG BỘ 2 MÁY`):**
    - **Tiến độ tổng thể:** `[{bar}]` **{prog["percent"]}%** ({prog["done_count"]}/{prog["total_count"]} hạng mục hoàn tất | `{prog["in_progress_count"]}` đang làm dở | `{prog["open_count"]}` chờ mở tiếp)

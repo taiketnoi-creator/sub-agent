@@ -237,19 +237,19 @@
         "rule_id": "RULE-EDIT3-01",
         "name": "Editonny Local Engine & 145 Motion Scenes Pipeline",
         "memory_ref": "MEM-20261104-edit3-editonny-video-rhythm-specialist",
-        "description": "S? d?ng b? c?ng c? editonny t?i templates/editonny (Faster-Whisper, waveform_cut.py, tighten_cut.py, track_faces.py, captions.py, 145 c?nh HTML/GSAP/Three.js, 79 video g?c v? hyperframes@0.8.179) ?? c?t nh?p gi?ng n?i, ??ng ph? ?? t?ng t?, b?m m?t 9:16 v? ch?n ?? h?a chuy?n ??ng; b?t bu?c ki?m ??nh qua verify.py v? quality_gate.py."
+        "description": "Sử dụng bộ công cụ editonny tại .agents/skills/editonny (Faster-Whisper, waveform_cut.py, tighten_cut.py, track_faces.py, captions.py, 145 cảnh HTML/GSAP/Three.js, 79 video gốc và hyperframes@0.8.179) để cắt nhịp giọng nói, đóng phụ đề từng từ, bám mặt 9:16 và chèn đồ họa chuyển động; bắt buộc kiểm định qua verify.py và quality_gate.py."
       },
       {
         "rule_id": "RULE-EDIT3-02",
         "name": "Sales Pages Video Freeze Compliance",
         "memory_ref": "MEM-20261023-sales-pages-freeze-video-image-only-rule",
-        "description": "Tu?n th? l?nh ??ng b?ng video b?n h?ng tr?n 3 Page B?n H?ng cho ??n khi c? l?nh m? b?ng c?a CEO."
+        "description": "Tuân thủ lệnh đóng băng video bán hàng trên 3 Page Bán Hàng cho đến khi có lệnh mở băng của CEO."
       },
       {
         "rule_id": "RULE-AI-SUBAGENT-AGENCY-20261104",
-        "name": "Tuy?n N?i Dung Subagent C? Nh?n & Doanh Nghi?p To?n Di?n ? Nh?n X?y D?ng ??i Ng? Subagent Tr?n G?i (Page AI Players)",
+        "name": "Tuyến Nội Dung Subagent Cá Nhân & Doanh Nghiệp Toàn Diện — Nhận Xây Dựng Đội Ngũ Subagent Trọn Gói (Page AI Players)",
         "memory_ref": "MEM-20261104-ai-players-subagent-agency-positioning",
-        "description": "100% n?i dung H?nh ?nh 1:1 v? Video Reel 9:16 tr?n Page AI Players ph?i xoay quanh 3 tr? c?t: (1) ??i ng? Subagent C? nh?n to?n di?n, (2) ??i ng? Subagent Doanh nghi?p chuy?n m?n h?a, v? (3) D?ch v? nh?n t? v?n & x?y d?ng ??i ng? Subagent may ?o tr?n g?i cho kh?ch h?ng C? nh?n & Doanh nghi?p."
+        "description": "100% nội dung Hình ảnh 1:1 và Video Reel 9:16 trên Page AI Players phải xoay quanh 3 trụ cột: (1) Đội ngũ Subagent Cá nhân toàn diện, (2) Đội ngũ Subagent Doanh nghiệp chuyên môn hóa, và (3) Dịch vụ nhận tư vấn & xây dựng Đội ngũ Subagent may đo trọn gói cho khách hàng Cá nhân & Doanh nghiệp."
       }
     ]
   },

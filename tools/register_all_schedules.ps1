@@ -11,7 +11,7 @@ $ErrorActionPreference = "Continue"
 $subagentDir = Split-Path -Parent $PSScriptRoot
 $engineScript = Join-Path $subagentDir "tools\mama_auto_scheduler_engine.py"
 
-$pyExe = "C:\Users\guicci\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe"
+$pyExe = Join-Path $env:USERPROFILE "AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe"
 if (-not (Test-Path $pyExe)) {
     $pyExe = "python"
 }

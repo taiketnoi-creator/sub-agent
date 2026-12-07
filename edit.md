@@ -209,15 +209,14 @@ Theo chỉ đạo của CEO, edit chỉ tập trung sản xuất và tối ưu *
 
 Đây là format chính thứ hai của Edit, bên cạnh **Video Slide**. Đọc `training/video-ai-ban-hang.md` trước mọi Video AI Bán Hàng (LƯU Ý LUẬT #3 CỦA CEO: Hiện tại **ĐÓNG BĂNG TUYỆT ĐỐI** việc đăng video lên 3 Page Bán Hàng cho đến khi quy trình Video AI Bán Hàng được huấn luyện đạt chuẩn Vàng và CEO nghiệm thu mở băng).
 
-# Quy chuẩn thiết kế Ảnh Bài Đăng cho Page AI (`AI Players` — Luật Cứng `Zero-Clone Bespoke Image Design`)
+# Quy chuẩn thiết kế Ảnh Bài Đăng Độc Bản `Zero-Clone` cho Page AI (`AI Players` — KHÔNG THIẾT KẾ NÀO ĐƯỢC GIỐNG NHAU)
 
 Khi tạo ảnh bài đăng vuông `1:1` (`1080×1080`) cho Page `AI Players - Người chơi hệ AI` (6 bài ảnh/ngày), **BẮT BUỘC tuân thủ 100%** [MEM-20261020-ai-players-image-style-guide.md](file:///d:/Phi%C3%AAn%20b%E1%BA%A3n%20Ai%20agent/Subagent/knowledge/bo-nao-thu-2/memories/MEM-20261020-ai-players-image-style-guide.md) & [MEM-20261026-ai-players-vid-visual-style-lock.md](file:///d:/Phi%C3%AAn%20b%E1%BA%A3n%20Ai%20agent/Subagent/knowledge/bo-nao-thu-2/memories/MEM-20261026-ai-players-vid-visual-style-lock.md):
-- **LUẬT BẤT DI BẤT DỊCH CỦA CEO (`KHÔNG THIẾT KẾ NÀO ĐƯỢC GIỐNG NHAU`):**
-  1. **XÓA BỎ VĨNH VIỄN việc "luân phiên 5 Master Templates"**: Nghiêm cấm dùng chung 1 hàm HTML/CSS template (như khung bảng `01-02-03-04`, khung 4 ô `MODULE + CORE`, khung `Hộp Vàng Trái + Đường Hầm Dưới`, hay khung `100% MIỄN PHÍ + Nút Vàng`) lặp đi lặp lại giữa các bài đăng!
-  2. **Mỗi bài ảnh (`1080×1080`) PHẢI có Kiến Trúc Bố Cục (`Macro Spatial Layout`), Hệ Màu Nhấn (`Color Palette & Background Atmosphere`), Kiểu Typography Header và Sơ Đồ Đồ Họa (`Bespoke SVG Infographic`) ĐỘC BẢN 100% (`1 Bài = 1 Hàm Thiết Kế Riêng`):**
-     - Không 2 bài nào được có cùng cấu trúc chia ô, cùng vị trí hộp màu hoặc cùng bảng màu chủ đạo liên tiếp.
-     - Phối màu đa dạng theo chủ đề bài viết (Cyber Lime & Obsidian, Electric Cyan & Deep Navy, Neon Magenta & Violet, Solar Amber & Carbon, Emerald Matrix & Dark Slate, Crimson Laser & Titanium...).
-  3. **Bắt buộc kiểm định qua Cổng Khóa Cứng `verify_zero_clone_images()` (`python tools/zero_repost_gate.py --check-zero-clone-images`):** Quét lưới không gian `8×8` (64 vùng) của toàn bộ ảnh trước khi xuất bản; nếu bất kỳ 2 ảnh nào có độ tương đồng bố cục không gian/màu sắc `> 58%`, hệ thống chặn cứng ngay lập tức!
+- **Kết xuất 100% bằng Headless Chrome HTML/CSS/SVG Engine** tại `tools/build_bespoke_ai_players_images.py` và `tools/render_vid_style_card.py` (CẤM dùng `Pillow` `draw.rectangle` vẽ hộp 2D phẳng lì).
+- **NGUYÊN TẮC CỐT LÕI (`ZERO-CLONE BESPOKE IMAGE ARCHITECTURE — KHÔNG THIẾT KẾ NÀO ĐƯỢC GIỐNG NHAU`):**
+  1. **XÓA BỎ VĨNH VIỄN "LUÂN PHIÊN 5 MASTER TEMPLATES"!** Nghiêm cấm dùng đi dùng lại 5 khung bố cục cố định (`Hero Showcase`, `Curriculum 4-Item`, `2×2 Matrix`, `Offer Card`, `Urgency Slots`) khiến các bài đăng trên Page nhìn na ná nhau!
+  2. **1 Bài Ảnh = 1 Kiến Trúc Bố Cục Không Gian (`Spatial Layout`) + 1 Bảng Màu Nhấn & Ánh Sáng Nền (`Color Palette`) + 1 Đồ Họa SVG Độc Bản (`Custom SVG Diagram`)**: Mỗi bài ảnh bắt buộc được thiết kế riêng từ đầu theo đúng nội dung bài viết (Ví dụ: Cửa sổ OS + Tâm ngắm HUD, Đấu trường VS 2 cột dọc, Vòng Radar quỹ đạo tròn, Phễu lọc Laser 3 tầng, Chòm sao 6 nút Mindmap, 4 Đồng hồ công-tơ-mét, Trụ dọc + Cầu thang 3 bậc, Biểu đồ Thác nước ROI, Vòng Donut + 4 Công tắc gạt, 3 Tầng địa chất đào bình luận, Bục vinh quang Olympic 3 cột, Chia đôi Ngày/Đêm Autopilot...).
+  3. **Kiểm định bắt buộc qua Cổng Khóa Cứng `verify_zero_clone_images()` (`tools/zero_repost_gate.py --check-zero-clone-images`):** Đo vector phân bố màu sắc & độ sáng trên lưới `8×8 = 64` vùng không gian; nếu bất kỳ 2 ảnh nào có độ tương đồng bố cục/màu sắc `> 58%` $\rightarrow$ **CHẶN CỨNG NGAY LẬP TỨC**, bắt buộc thiết kế lại và chụp `bespoke_12_images_qa_grid.jpg` kiểm tra bằng mắt trước khi đăng!
 
 # Quy chuẩn thiết kế Ảnh Bài Đăng cho 3 Page Bán Hàng Affiliate (`Phòng Trọ Hết Cứu`, `Ký Túc Xá Có Biến`, `Hội Deadline`)
 

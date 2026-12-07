@@ -16,7 +16,9 @@ SUBAGENT_DIR = Path(__file__).resolve().parent.parent
 STATE_SYNC_SCRIPT = SUBAGENT_DIR.parent / "Agent-State-Sync" / "on_stop_sync.py"
 
 if __name__ == "__main__":
-    if STATE_SYNC_SCRIPT.exists():
+    if (SUBAGENT_DIR / "AUTOMATION_PAUSED.flag").exists():
+        sys.stdout.write('{"decision": "allow"}')
+    elif STATE_SYNC_SCRIPT.exists():
         sys.path.insert(0, str(STATE_SYNC_SCRIPT.parent))
         runpy.run_path(str(STATE_SYNC_SCRIPT), run_name="__main__")
     else:

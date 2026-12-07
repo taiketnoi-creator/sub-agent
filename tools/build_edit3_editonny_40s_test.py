@@ -31,11 +31,13 @@ for _s in (sys.stdout, sys.stderr):
             pass
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITONNY_ROOT = ROOT / "templates" / "editonny"
-SKILL_DIR = EDITONNY_ROOT / "skills" / "editonny"
+_CANDIDATE_SKILL = ROOT / ".agents" / "skills" / "editonny"
+_LEGACY_TEMPLATE_SKILL = ROOT / "templates" / "editonny" / "skills" / "editonny"
+SKILL_DIR = _CANDIDATE_SKILL if _CANDIDATE_SKILL.exists() else _LEGACY_TEMPLATE_SKILL
 ENGINE_DIR = SKILL_DIR / "engine"
 VISUALS_DIR = SKILL_DIR / "visuals"
-VENV_PY = ENGINE_DIR / ".venv" / "Scripts" / "python.exe"
+_VENV_CAND = ENGINE_DIR / ".venv" / "Scripts" / "python.exe"
+VENV_PY = _VENV_CAND if _VENV_CAND.exists() else Path(sys.executable)
 
 CAMPAIGN_DIR = ROOT / "campaigns" / "2026-11-04" / "edit3-editonny-40s-test"
 EDIT_DIR = CAMPAIGN_DIR / "edit"

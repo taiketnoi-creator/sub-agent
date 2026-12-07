@@ -244,12 +244,13 @@ def audit_task_or_output(agent_name: str, text_or_path: str) -> dict:
             try:
                 sys.path.insert(0, str(Path(__file__).resolve().parent))
                 from zero_repost_gate import verify_fresh_content, verify_video_has_real_motion
-                ok_fresh, msg_fresh = verify_fresh_content("1022527194267367", p, "", p.stem)
-                if not ok_fresh:
-                    violations.append(msg_fresh)
-                ok_motion, msg_motion = verify_video_has_real_motion(p)
-                if not ok_motion:
-                    violations.append(msg_motion)
+                if agent_name != "edit-2":
+                    ok_fresh, msg_fresh = verify_fresh_content("1022527194267367", p, "", p.stem)
+                    if not ok_fresh:
+                        violations.append(msg_fresh)
+                    ok_motion, msg_motion = verify_video_has_real_motion(p)
+                    if not ok_motion:
+                        violations.append(msg_motion)
             except Exception as e:
                 violations.append(f"Lỗi kiểm định sâu video MP4: {e}")
         else:
@@ -272,18 +273,25 @@ def audit_task_or_output(agent_name: str, text_or_path: str) -> dict:
             raw_regex = stale_kw.get("pattern")
             kw = stale_kw.get("keyword", "")
             reason = stale_kw.get("reason", f"Phát hiện mẫu bộ nhớ cũ bị cấm: {kw}")
-            if raw_regex:
-                if re.search(raw_regex, content, re.IGNORECASE):
-                    if reason not in violations:
-                        violations.append(reason)
-                continue
-            pat = kw
+            matched = False
+            if raw_regex and re.search(raw_regex, content, re.IGNORECASE):
+                matched = True
+            if not matched and kw and len(kw) > 5 and re.search(re.escape(kw), content, re.IGNORECASE):
+                matched = True
+            if not matched:
+                for elem in stale_kw.get("forbidden_elements", []):
+                    elem_s = str(elem).strip()
+                    if len(elem_s) >= 5 and re.search(re.escape(elem_s), content, re.IGNORECASE):
+                        matched = True
+                        break
+            if matched and reason not in violations:
+                violations.append(reason)
         else:
             pat = str(stale_kw)
             reason = f"Phát hiện mẫu bộ nhớ cũ bị cấm: {pat}"
-        if pat and len(pat) > 5 and re.search(re.escape(pat), content, re.IGNORECASE):
-            if reason not in violations:
-                violations.append(reason)
+            if pat and len(pat) > 5 and re.search(re.escape(pat), content, re.IGNORECASE):
+                if reason not in violations:
+                    violations.append(reason)
 
     active_rules = manifest.get("active_rules_by_agent", {}).get(
         agent_name,

@@ -522,7 +522,12 @@ def main():
     parser.add_argument("--send", nargs="?", const="DEFAULT", help="Send a proactive message to CEO's Telegram")
     parser.add_argument("--text", type=str, help="Message text to send with --reply")
     parser.add_argument("--photo", type=str, help="Optional image file path to attach")
+    parser.add_argument("--force", action="store_true", help="Bỏ qua AUTOMATION_PAUSED.flag (chỉ dùng khi CEO yêu cầu)")
     args = parser.parse_args()
+
+    if (SUBAGENT_DIR / "AUTOMATION_PAUSED.flag").exists() and not args.force and not args.check_inbox:
+        print(json.dumps({"status": "PAUSED", "reason": "AUTOMATION_PAUSED.flag"}, ensure_ascii=False))
+        return
 
     token, allowed_chat_id = get_bot_config()
     conn = init_db()

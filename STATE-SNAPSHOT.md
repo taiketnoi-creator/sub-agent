@@ -1,14 +1,16 @@
 # Bản Chụp Trạng Thái Tự Động (Lightweight State Snapshot)
 
-- **Cập nhật lần cuối:** `2026-11-07 17:03:16`
-- **Máy thực hiện:** `DESKTOP-NH840HH` (`D:\Phiên bản Ai agent\Subagent`)
+- **Cập nhật lần cuối:** `2026-12-07 16:48:40`
+- **Máy thực hiện:** `Admin-PC` (`F:\Ai Agent Setup\SubAgent\Subagent`)
 
 ## 1. Các Thư Mục Chiến Dịch Hiện Có (`Subagent/campaigns`)
+- `2026-10-26`
 - `2026-10-27`
 - `2026-10-28`
 - `2026-10-30`
 - `2026-11-02`
 - `2026-11-04`
+- `2026-11-11`
 - `daily-reports`
 - `shopee-links`
 
@@ -17,11 +19,11 @@
 {
   "products": [
     {
-      "id": 3,
+      "id": 2,
       "name": "Quạt cầm tay mini phản lực iMI 120 mức gió Pin 5000mAh",
       "niche": "Gia dụng & Tiện ích Sinh viên/Văn phòng",
       "score": 92,
-      "commission": "12% (Xtra)",
+      "commission": "15",
       "status": "ACTIVE"
     },
     {

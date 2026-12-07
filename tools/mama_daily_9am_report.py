@@ -41,17 +41,17 @@ FOUR_PAGES_CONFIG = [
     {
         "id": "1022527194267367",
         "name": "AI Players - Người chơi hệ AI",
-        "role": "Page Thương Hiệu & Phễu AI",
-        "daily_target_posts": 8,
-        "daily_target_desc": "2 Reels + 6 Bài Ảnh/Thảo luận (6 Layout độc bản)",
-        "kpi_focus": "Kéo bình luận từ khóa (PROMPT50, HETHONG, BANDO, VOICE, KHOBAU, REPO)",
+        "role": "Page Thương Hiệu & Phễu Subagent",
+        "daily_target_posts": 9,
+        "daily_target_desc": "3 Reels Remotion (11:45, 16:30, 20:00) + 6 Bài Ảnh 1:1 Độc Bản Zero-Clone",
+        "kpi_focus": "Tư vấn & Xây dựng Đội ngũ Subagent Cá nhân/Doanh nghiệp + Nhóm Zalo VIP (SETUP, SUBAGENT)",
     },
     {
         "id": "1442323328956326",
         "name": "Phòng Trọ Hết Cứu",
         "role": "Page Bán Hàng Affiliate #1",
         "daily_target_posts": 2,
-        "daily_target_desc": "2 Ảnh Vuông 1:1 (Editorial Macro Grid) lúc 11:45 và 20:00 (Đóng băng video)",
+        "daily_target_desc": "2 Ảnh Vuông 1:1 (Minimal Pop-Bold Typography) lúc 11:45 và 20:00 (Đóng băng video)",
         "kpi_focus": "Click link Shopee ở Bình luận đầu (#1) — Đồ gia dụng phòng trọ",
     },
     {
@@ -59,7 +59,7 @@ FOUR_PAGES_CONFIG = [
         "name": "Ký Túc Xá Có Biến",
         "role": "Page Bán Hàng Affiliate #2",
         "daily_target_posts": 2,
-        "daily_target_desc": "2 Ảnh Vuông 1:1 (Editorial Macro Grid) lúc 11:45 và 20:00 (Đóng băng video)",
+        "daily_target_desc": "2 Ảnh Vuông 1:1 (Minimal Pop-Bold Typography) lúc 11:45 và 20:00 (Đóng băng video)",
         "kpi_focus": "Click link Shopee ở Bình luận đầu (#1) — Đồ sinh viên KTX",
     },
     {
@@ -67,7 +67,7 @@ FOUR_PAGES_CONFIG = [
         "name": "Hội Deadline",
         "role": "Page Bán Hàng Affiliate #3",
         "daily_target_posts": 2,
-        "daily_target_desc": "2 Ảnh Vuông 1:1 (Editorial Macro Grid) lúc 11:45 và 20:00 (Đóng băng video)",
+        "daily_target_desc": "2 Ảnh Vuông 1:1 (Minimal Pop-Bold Typography) lúc 11:45 và 20:00 (Đóng băng video)",
         "kpi_focus": "Click link Shopee ở Bình luận đầu (#1) — Đồ bàn làm việc/dân văn phòng",
     },
 ]
@@ -83,12 +83,12 @@ def check_bot_status() -> str:
             cnt = vdata.get("cookie_count", 0)
             upd = vdata.get("updated_at", "")
             return (
-                f"?? **CH? ?? CH?Y NG?M 100% (`--headless=new`)** "
-                f"(?? ??ng b? `{cnt}` cookies t? `{src}` l?c `{upd}` ? Ch? b?t ng?m ??ng 3 ca `12:00`, `17:30`, `20:30` r?i t? ??ng, KH?NG m? Chrome khi b?t m?y)"
+                f"🕶️ **CHẾ ĐỘ CHẠY NGẦM 100% (`--headless=new`)** "
+                f"(Đã đồng bộ `{cnt}` cookies từ `{src}` lúc `{upd}` • Chỉ bật ngầm đúng 3 ca `12:00`, `17:30`, `20:30` rồi tự đóng, KHÔNG mở Chrome khi bật máy)"
             )
         except Exception:
             pass
-    return "?? **CH? ?? CH?Y NG?M 100% (`--headless=new`)** (Ch? b?t ng?m v?o 3 ca `12:00`, `17:30`, `20:30` v? t? ??ng sau ca ? Kh?ng m? Chrome khi b?t m?y)"
+    return "🕶️ **CHẾ ĐỘ CHẠY NGẦM 100% (`--headless=new`)** (Chỉ bật ngầm vào 3 ca `12:00`, `17:30`, `20:30` và tự đóng sau ca • Không mở Chrome khi bật máy)"
 
 
 def load_pages_vault() -> dict:
@@ -377,13 +377,14 @@ def generate_9am_report(force: bool = False) -> str:
         )
 
     recommendations.append(
-        "🔒 **Đề xuất #3 (Khóa Cứng Quy Tắc CEO — 3 Page Bán Hàng Chỉ Đăng Ảnh 1:1):** Tiếp tục đăng đúng 100% Ảnh vuông `1:1` (`Editorial Macro & 3-Detail Grid`) kèm link Shopee Affiliate tại 2 khung giờ vàng `11:45` và `20:00`. Đóng băng toàn bộ video bán hàng cho đến khi training đạt chuẩn Vàng."
+        "🔒 **Đề xuất #3 (Khóa Cứng Quy Tắc CEO — 3 Page Bán Hàng Chỉ Đăng Ảnh 1:1):** Tiếp tục đăng đúng 100% Ảnh vuông `1:1` (`Minimal Pop-Bold Typography`) kèm link Shopee Affiliate tại 2 khung giờ vàng `11:45` và `20:00`. Đóng băng toàn bộ video bán hàng cho đến khi training đạt chuẩn Vàng."
     )
 
     progress_md = "\n".join(f"- {pt}" for pt in progress_points)
     rec_md = "\n".join(f"{idx+1}. {r}" for idx, r in enumerate(recommendations))
 
     bot_status = check_bot_status()
+    cockpit_uri = (REPORTS_DIR / "group_seeding_cockpit.html").as_uri()
     report_md = f"""### 🕘 BÁO CÁO ĐỊNH KỲ 09H00 SÁNG CỦA MAMA — KẾT QUẢ 4 PAGE & ĐỀ XUẤT CHIẾN THUẬT
 *(Thời điểm trích xuất trực tiếp từ Facebook Graph API: `{time_str}`)*
 
@@ -391,7 +392,7 @@ def generate_9am_report(force: bool = False) -> str:
 
 #### 1. 🎯 Bảng Đối Chiếu Mục Tiêu Đề Ra vs. Kết Quả Thực Tế (24 Giờ Qua)
 
-- **Mục tiêu tổng toàn hệ thống (4 Page):** `14 bài/ngày` (`8 bài` trên Page AI + `2 bài/page` Ảnh 1:1 trên 3 Page Bán Hàng) + `100% bài gắn Pinned Comment #1`.
+- **Mục tiêu tổng toàn hệ thống (4 Page):** `{total_target_24h} bài/ngày` (`9 bài` trên Page AI + `2 bài/page` Ảnh 1:1 trên 3 Page Bán Hàng) + `100% bài gắn Pinned Comment #1`.
 - **Kết quả xuất bản 24h qua:** **`{total_posted_24h} / {total_target_24h} bài`** (Đạt **`{kpi_pct}%`** khối lượng mục tiêu ngày) + **`{total_scheduled} bài`** đã nằm sẵn trong kho hẹn giờ tự động.
 
 | Fanpage | Followers | Tiến Độ Đăng 24h (Thực Tế / Mục Tiêu) | Kho Hẹn Giờ (`Scheduled`) | Tương Tác Thực Tế (`Like` / `Cmt Khách`) | Đạt Chuẩn `Pinned Cmt #1` |
@@ -426,7 +427,7 @@ def generate_9am_report(force: bool = False) -> str:
   - **11 Groups Mục Tiêu** đã tham gia thành công (+ tự động tích đồng ý quy tắc nhóm).
   - **24 Kịch Bản Chuyên Sâu** chia đều cho 4 ngách (0% link spam, ưu tiên trao giá trị thực & kéo tò mò).
   - **Tường Lửa Tách Tệp Khóa Cứng:** Tuyệt đối không tương tác chéo giữa 3 Page Bán Hàng và Page AI Players.
-- **🎮 Bảng Điều Khiển Tương Tác 1-Click:** [group_seeding_cockpit.html](file:///D:/Phi%C3%AAn%20b%E1%BA%A3n%20Ai%20agent/Subagent/campaigns/daily-reports/group_seeding_cockpit.html) (Mở ra bấm 1 nút là tự copy sẵn nội dung & mở đúng bài HOT trong nhóm).
+- **🎮 Bảng Điều Khiển Tương Tác 1-Click:** [group_seeding_cockpit.html]({cockpit_uri}) (Mở ra bấm 1 nút là tự copy sẵn nội dung & mở đúng bài HOT trong nhóm).
 """
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)

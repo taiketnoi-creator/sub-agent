@@ -39,6 +39,7 @@ SYNC_FILES = [
     "content.md",
     "edit.md",
     "edit-2.md",
+    "edit-3.md",
     "voice.md",
     "content-da-kenh.md",
     "quan-ly-kenh.md",
@@ -49,8 +50,6 @@ SYNC_FILES = [
     "on_stop_sync.py",
     os.path.join(".agents", "GEMINI.md"),
     os.path.join(".agents", "hooks.json"),
-    os.path.join(".vscode", "tasks.json"),
-    os.path.join(".vscode", "settings.json"),
 ]
 
 

@@ -1,11 +1,12 @@
 import json
+from pathlib import Path
 import requests
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-v = json.load(open(r"C:\Users\guicci\.codex\mcp\facebook-mcp-server\pages_vault.json", encoding="utf-8"))
+v = json.load(open(Path.home() / ".codex" / "mcp" / "facebook-mcp-server" / "pages_vault.json", encoding="utf-8"))
 token = next(p["access_token"] for p in v["pages"] if p["id"] == "1022527194267367")
 
 r = requests.get(
